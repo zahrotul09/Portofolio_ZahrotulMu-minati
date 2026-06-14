@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahrotul Mu'minati — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0F6E56;--teal-m:#1D9E75;--teal-l:#5DCAA5;--teal-p:#E1F5EE;--teal-f:#F0FAF6;
+  --purple:#534AB7;--purple-p:#EEEDFE;--purple-l:#AFA9EC;
+  --ink:#111827;--ink2:#374151;--ink3:#6B7280;--ink4:#9CA3AF;
+  --border:#E5E7EB;--border2:#D1D5DB;--bg:#F9FAFB;--white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(255,255,255,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:box-shadow .3s}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:var(--teal);letter-spacing:-.2px}
+.nav-logo span{color:var(--ink4)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:13px;font-weight:500;color:var(--ink3);transition:color .2s;letter-spacing:.1px}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:#fff;padding:7px 18px;border-radius:8px;font-size:13px;font-weight:600;transition:background .2s}
+.nav-cta:hover{background:#0B5C47}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 420px;align-items:center;gap:60px;padding:100px 60px 60px;background:var(--white);position:relative;overflow:hidden}
+.hero-bg-1{position:absolute;top:-100px;right:0;width:500px;height:500px;background:radial-gradient(circle at 60% 40%,#E1F5EE 0%,transparent 65%);pointer-events:none}
+.hero-bg-2{position:absolute;bottom:-80px;left:200px;width:320px;height:320px;background:radial-gradient(circle,#EEEDFE 0%,transparent 65%);pointer-events:none}
+
+.hero-left{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--teal-p);color:var(--teal);padding:5px 14px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:24px}
+.hero-dot{width:6px;height:6px;background:var(--teal-m);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+h1{font-size:clamp(40px,5.5vw,64px);font-weight:800;line-height:1.06;letter-spacing:-2.5px;margin-bottom:20px}
+h1 .name-teal{color:var(--teal-m)}
+.hero-tagline{font-size:16px;color:var(--ink3);max-width:520px;line-height:1.75;margin-bottom:36px}
+.hero-tagline strong{color:var(--ink);font-weight:600}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.chip{padding:5px 13px;border-radius:100px;font-size:12.5px;font-weight:500;border:1px solid var(--border2);color:var(--ink2);background:var(--white)}
+.chip.teal{background:var(--teal-p);border-color:#9FE1CB;color:var(--teal)}
+.chip.purple{background:var(--purple-p);border-color:var(--purple-l);color:var(--purple)}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:13px 26px;border-radius:10px;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:background .2s,transform .15s}
+.btn-p:hover{background:#0B5C47;transform:translateY(-2px)}
+.btn-o{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--teal);border:1.5px solid var(--teal);padding:12px 26px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
+.btn-o:hover{background:var(--teal-p);transform:translateY(-2px)}
+
+/* HERO RIGHT — STATS CARD */
+.hero-right{position:relative;z-index:1}
+.profile-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px;overflow:hidden}
+.profile-top{background:var(--ink);border-radius:14px;padding:28px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.profile-top::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(29,158,117,.15)}
+.avatar-ring{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--teal-m),var(--purple));padding:3px;margin-bottom:14px}
+.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;font-family:'JetBrains Mono',monospace}
+.profile-name{font-size:17px;font-weight:700;color:#fff;margin-bottom:3px}
+.profile-sub{font-size:12.5px;color:rgba(255,255,255,.55)}
+.avail-badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:rgba(29,158,117,.2);border:1px solid rgba(29,158,117,.4);color:#6BDFB9;font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:100px}
+.avail-dot{width:6px;height:6px;background:#1D9E75;border-radius:50%;animation:pulse 2s infinite}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-box{background:var(--bg);border-radius:10px;padding:14px 16px}
+.stat-n{font-size:24px;font-weight:800;color:var(--teal);font-family:'JetBrains Mono',monospace;display:block;line-height:1}
+.stat-l{font-size:11.5px;color:var(--ink3);margin-top:4px}
+
+/* SECTIONS */
+section{padding:80px 60px}
+section:nth-child(even){background:var(--white)}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.sec-title{font-size:clamp(26px,3.5vw,36px);font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.sec-desc{font-size:15px;color:var(--ink3);max-width:520px;margin-bottom:48px;line-height:1.7}
+
+/* DUAL FOCUS */
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
+.focus-card{border-radius:16px;padding:28px;border:1px solid var(--border);transition:border-color .2s,transform .2s;background:var(--white)}
+.focus-card:hover{border-color:var(--teal-l);transform:translateY(-3px)}
+.focus-card.it-support{border-top:3px solid var(--teal-m)}
+.focus-card.network{border-top:3px solid var(--purple)}
+.focus-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.focus-icon.teal{background:var(--teal-p)}
+.focus-icon.purple{background:var(--purple-p)}
+.focus-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.focus-desc{font-size:13.5px;color:var(--ink3);line-height:1.65;margin-bottom:16px}
+.focus-pills{display:flex;flex-wrap:wrap;gap:6px}
+.fpill{background:var(--bg);border:1px solid var(--border);color:var(--ink2);font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px}
+.fpill.teal{background:var(--teal-p);border-color:#9FE1CB;color:var(--teal)}
+.fpill.purple{background:var(--purple-p);border-color:var(--purple-l);color:var(--purple)}
+
+/* CERTS */
+.cert-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.cert-card{background:var(--ink);border-radius:14px;padding:24px 26px;position:relative;overflow:hidden}
+.cert-card::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.06)}
+.cert-badge{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--teal-l);background:rgba(29,158,117,.15);border:1px solid rgba(29,158,117,.3);display:inline-block;padding:4px 12px;border-radius:6px;margin-bottom:12px}
+.cert-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+.cert-meta{font-size:12px;color:rgba(255,255,255,.45)}
+.cert-id{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.3);margin-top:8px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:1.5px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:36px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-30px;top:14px;width:22px;height:22px;border-radius:50%;border:2px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.tl-dot.active{background:var(--teal);border-color:var(--teal)}
+.tl-dot svg{width:11px;height:11px}
+.tl-item:hover .tl-dot{border-color:var(--teal-m)}
+.tl-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px 26px;transition:border-color .2s,box-shadow .2s}
+.tl-card:hover{border-color:var(--teal-l);box-shadow:0 4px 20px rgba(15,110,86,.07)}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
+.tl-title{font-size:15px;font-weight:700}
+.tl-period{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink4);background:var(--bg);border:1px solid var(--border);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tl-company{font-size:13px;color:var(--teal);font-weight:500;margin-bottom:12px}
+.tl-company.purple{color:var(--purple)}
+.tl-bullets{list-style:none}
+.tl-bullets li{font-size:13px;color:var(--ink2);padding:3px 0 3px 16px;position:relative;line-height:1.55}
+.tl-bullets li::before{content:'▸';position:absolute;left:0;color:var(--teal-m);font-size:10px;top:5px}
+.tl-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ttag{background:var(--teal-f);color:var(--teal);font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:5px}
+.ttag.purple{background:var(--purple-p);color:var(--purple)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
+.proj-card:hover{border-color:var(--teal-l);transform:translateY(-4px)}
+.proj-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden}
+.proj-thumb.t1{background:var(--teal-p)}
+.proj-thumb.t2{background:var(--purple-p)}
+.proj-thumb.t3{background:#FFF7ED}
+.proj-body{padding:18px}
+.proj-tag{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.proj-tag.purple{color:var(--purple)}
+.proj-name{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.proj-desc{font-size:12.5px;color:var(--ink3);line-height:1.6;margin-bottom:12px}
+.proj-stack{display:flex;flex-wrap:wrap;gap:5px}
+.pstack{background:var(--bg);border:1px solid var(--border);color:var(--ink3);font-size:11px;padding:2px 8px;border-radius:4px}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px}
+.skill-card:hover{border-color:var(--teal-l)}
+.skill-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.skill-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.skill-ico.teal{background:var(--teal-p)}
+.skill-ico.purple{background:var(--purple-p)}
+.skill-ico.amber{background:#FFF7ED}
+.skill-ico.gray{background:var(--bg)}
+.skill-label{font-size:15px;font-weight:700}
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sp{background:var(--bg);border:1px solid var(--border2);color:var(--ink2);font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px}
+.sp.hi{background:var(--teal-p);border-color:#9FE1CB;color:var(--teal)}
+.sp.purple{background:var(--purple-p);border-color:var(--purple-l);color:var(--purple)}
+
+/* ORG */
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.org-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s}
+.org-card:hover{border-color:var(--teal-l);transform:translateY(-3px)}
+.org-num{font-size:28px;font-weight:800;color:var(--teal-p);font-family:'JetBrains Mono',monospace;line-height:1;margin-bottom:12px;display:block}
+.org-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.org-role{font-size:12.5px;color:var(--teal);font-weight:500;margin-bottom:6px}
+.org-period{font-size:11px;color:var(--ink4);font-family:'JetBrains Mono',monospace;margin-bottom:10px}
+.org-desc{font-size:12.5px;color:var(--ink3);line-height:1.6}
+
+/* CONTACT */
+.contact-wrap{background:var(--ink);border-radius:20px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.contact-left .sec-label{color:var(--teal-l)}
+.contact-left .sec-title{color:#fff}
+.contact-left .sec-desc{color:rgba(255,255,255,.45);margin-bottom:0}
+.contact-right{display:flex;flex-direction:column;gap:14px}
+.c-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 20px}
+.c-icon{width:38px;height:38px;border-radius:9px;background:rgba(29,158,117,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-icon svg{width:18px;height:18px;stroke:#1D9E75;fill:none;stroke-width:2}
+.c-lbl{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.c-val{font-size:14px;font-weight:500;color:#fff}
+
+/* FOOTER */
+footer{text-align:center;padding:24px 60px;border-top:1px solid var(--border);font-size:12.5px;color:var(--ink4)}
+footer span{color:var(--teal)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.05s}
+.stagger-2{transition-delay:.12s}
+.stagger-3{transition-delay:.19s}
+.stagger-4{transition-delay:.26s}
+
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:90px 20px 48px}
+  .hero-right{display:none}
+  section{padding:56px 20px}
+  .focus-grid,.cert-row,.skill-grid,.org-grid,.proj-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr;padding:36px 24px;gap:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">zahrotul<span>.dev</span></div>
+  <div class="nav-links">
+    <a href="#about">Tentang</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#skills">Keahlian</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+  <a href="mailto:Zahratulmuminati@gmail.com" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-bg-1"></div>
+  <div class="hero-bg-2"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-dot"></div>
+      Tersedia untuk Magang · Jakarta
+    </div>
+    <h1>IT Support &<br><span class="name-teal">Network</span><br>Specialist</h1>
+    <p class="hero-tagline">
+      Zahrotul Mu'minati — Mahasiswa Sistem Informasi Universitas Bakrie dengan <strong>sertifikasi MikroTik internasional</strong> (MTCNA & MTCRE) dan pengalaman nyata di IT Support, konfigurasi jaringan, dan pengembangan aplikasi.
+    </p>
+    <div class="chip-row">
+      <span class="chip teal">✓ MTCNA Certified</span>
+      <span class="chip teal">✓ MTCRE Certified</span>
+      <span class="chip purple">IT Support</span>
+      <span class="chip purple">Network Engineering</span>
+      <span class="chip">IPK 3,34/4,00</span>
+      <span class="chip">Universitas Bakrie</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#pengalaman" class="btn-p">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Lihat Pengalaman
+      </a>
+      <a href="#kontak" class="btn-o">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Kontak
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar-ring">
+          <div class="avatar-inner">ZM</div>
+        </div>
+        <div class="profile-name">Zahrotul Mu'minati</div>
+        <div class="profile-sub">S1 Sistem Informasi · Semester 6</div>
+        <div class="avail-badge">
+          <div class="avail-dot"></div>
+          Open to Internship
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <span class="stat-n">2</span>
+          <div class="stat-l">Sertifikasi MikroTik</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-n">3,34</span>
+          <div class="stat-l">IPK / 4,00</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-n">5+</span>
+          <div class="stat-l">Proyek Selesai</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-n">3</span>
+          <div class="stat-l">Organisasi Aktif</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS + CERTS -->
+<section id="pengalaman" style="background:var(--bg)">
+  <div class="sec-label">Spesialisasi</div>
+  <div class="sec-title">Dua Keahlian Utama</div>
+  <p class="sec-desc">Kombinasi IT Support dan Network Engineering yang saling melengkapi dan siap diterapkan di lingkungan kerja profesional.</p>
+
+  <div class="focus-grid">
+    <div class="focus-card it-support fade-up stagger-1">
+      <div class="focus-icon teal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="focus-title">IT Support & Troubleshooting</div>
+      <p class="focus-desc">Berpengalaman memberikan dukungan teknis langsung di lingkungan perusahaan — hardware, software, dan jaringan. Terlatih diagnosa dan resolusi masalah IT secara cepat.</p>
+      <div class="focus-pills">
+        <span class="fpill teal">Hardware Support</span>
+        <span class="fpill teal">Software Troubleshooting</span>
+        <span class="fpill teal">Network Diagnosis</span>
+        <span class="fpill teal">System Maintenance</span>
+        <span class="fpill">Instalasi & Konfigurasi</span>
+        <span class="fpill">IT Monitoring</span>
+      </div>
+    </div>
+    <div class="focus-card network fade-up stagger-2">
+      <div class="focus-icon purple">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#534AB7"/></svg>
+      </div>
+      <div class="focus-title">Network Engineering (MikroTik)</div>
+      <p class="focus-desc">Pemegang dua sertifikasi MikroTik internasional. Mahir konfigurasi routing, VLAN, firewall, hotspot, dan monitoring jaringan menggunakan RouterBoard dan PNETLab.</p>
+      <div class="focus-pills">
+        <span class="fpill purple">MTCNA Certified</span>
+        <span class="fpill purple">MTCRE Certified</span>
+        <span class="fpill purple">RouterOS</span>
+        <span class="fpill purple">VLAN & NAT</span>
+        <span class="fpill">Routing & DHCP</span>
+        <span class="fpill">Hotspot Management</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT CARDS -->
+  <div class="cert-row fade-up">
+    <div class="cert-card">
+      <div class="cert-badge">MTCNA</div>
+      <div class="cert-name">MikroTik Certified Network Associate</div>
+      <div class="cert-meta">MikroTik · Berlaku Jan 2024 – Jan 2027</div>
+      <div class="cert-id">Credential ID: 2401NA3395</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge">MTCRE</div>
+      <div class="cert-name">MikroTik Certified Routing Engineer</div>
+      <div class="cert-meta">MikroTik · Berlaku Jan 2024 – Jan 2027</div>
+      <div class="cert-id">Credential ID: 2401RE3902</div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="sec-label" style="margin-top:56px">Riwayat Kerja</div>
+  <div class="sec-title" style="margin-bottom:8px">Pengalaman Profesional</div>
+  <p class="sec-desc">Dari IT Support real-world, training jaringan, hingga membangun proyek kewirausahaan dari nol.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item fade-up">
+      <div class="tl-dot active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg>
+      </div>
+      <div class="tl-card">
+        <div class="tl-head">
+          <div class="tl-title">IT Support</div>
+          <div class="tl-period">Jan – Mar 2024</div>
+        </div>
+        <div class="tl-company">Another Word Game VR</div>
+        <ul class="tl-bullets">
+          <li>Memberikan dukungan teknis hardware, software, dan jaringan untuk operasional perusahaan.</li>
+          <li>Troubleshooting perangkat komputer, koneksi internet, dan perangkat pendukung lainnya.</li>
+          <li>Instalasi, konfigurasi, dan maintenance sistem serta perangkat IT.</li>
+          <li>Monitoring perangkat dan memastikan seluruh sistem berjalan optimal.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="ttag">Hardware Troubleshooting</span>
+          <span class="ttag">Network Support</span>
+          <span class="ttag">System Maintenance</span>
+          <span class="ttag">IT Helpdesk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item fade-up stagger-1">
+      <div class="tl-dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83"/></svg>
+      </div>
+      <div class="tl-card">
+        <div class="tl-head">
+          <div class="tl-title">IT Trainer – Jaringan Komputer</div>
+          <div class="tl-period">Sep 2024 – Jan 2025</div>
+        </div>
+        <div class="tl-company">Universitas Bakrie · Asisten Dosen</div>
+        <ul class="tl-bullets">
+          <li>Mengajar dan membimbing praktikum konfigurasi MikroTik untuk mahasiswa.</li>
+          <li>Mengkonfigurasi topologi: IP addressing, routing statis, VLAN, dan NAT firewall.</li>
+          <li>Simulasi jaringan menggunakan PNETLab dan Winbox dalam skenario industri nyata.</li>
+          <li>Asistensi troubleshooting konektivitas jaringan secara langsung kepada mahasiswa.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="ttag">MikroTik</span>
+          <span class="ttag">VLAN</span>
+          <span class="ttag">NAT Firewall</span>
+          <span class="ttag">PNETLab</span>
+          <span class="ttag">Teaching</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item fade-up stagger-2">
+      <div class="tl-dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><circle cx="12" cy="20" r="1" fill="#1D9E75"/></svg>
+      </div>
+      <div class="tl-card">
+        <div class="tl-head">
+          <div class="tl-title">IT Network Engineer & Web Designer</div>
+          <div class="tl-period">Jun – Jul 2024</div>
+        </div>
+        <div class="tl-company">ZANAC.NET · Proyek Kewirausahaan</div>
+        <ul class="tl-bullets">
+          <li>Membangun sistem voucher WiFi dengan 2 RouterBoard — manajemen akses pengguna penuh.</li>
+          <li>Mengembangkan website bisnis responsif (HTML/CSS) untuk desktop dan mobile.</li>
+          <li>Meningkatkan Instagram engagement sebesar <strong>10%</strong> dalam satu bulan operasional.</li>
+          <li>Konfigurasi jaringan: DHCP, NAT, Hotspot, bandwidth management, dan monitoring.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="ttag">RouterBoard</span>
+          <span class="ttag">Hotspot</span>
+          <span class="ttag">Bandwidth Mgmt</span>
+          <span class="ttag">HTML/CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item fade-up stagger-3">
+      <div class="tl-dot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="tl-card">
+        <div class="tl-head">
+          <div class="tl-title">Finalis – AI Research Program</div>
+          <div class="tl-period">Mei 2026</div>
+        </div>
+        <div class="tl-company purple">Nation · Kompetisi Riset AI Nasional</div>
+        <ul class="tl-bullets">
+          <li>Berpartisipasi sebagai finalis dalam program riset AI bertema inovasi teknologi.</li>
+          <li>Melalui proses seleksi, evaluasi mendalam, dan presentasi di hadapan dewan juri.</li>
+          <li>Berkolaborasi dalam tim multidisiplin untuk mengembangkan konsep proyek berbasis AI.</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="ttag purple">AI Research</span>
+          <span class="ttag purple">Presentasi</span>
+          <span class="ttag purple">Inovasi Teknologi</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROYEK -->
+<section id="proyek" style="background:var(--white)">
+  <div class="sec-label">Portofolio</div>
+  <div class="sec-title">Proyek Unggulan</div>
+  <p class="sec-desc">Proyek nyata yang dikerjakan selama masa studi — dari aplikasi mobile hingga sistem jaringan.</p>
+  <div class="proj-grid">
+    <div class="proj-card fade-up stagger-1">
+      <div class="proj-thumb t1">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.5"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.5" fill="#0F6E56"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Network · 2024</div>
+        <div class="proj-name">ZANAC.NET Voucher WiFi</div>
+        <p class="proj-desc">Sistem voucher WiFi berbasis RouterBoard MikroTik dengan portal login, manajemen bandwidth, dan monitoring real-time.</p>
+        <div class="proj-stack">
+          <span class="pstack">RouterOS</span>
+          <span class="pstack">MikroTik</span>
+          <span class="pstack">HTML/CSS</span>
+          <span class="pstack">Hotspot</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card fade-up stagger-2">
+      <div class="proj-thumb t2">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag purple">Mobile App · 2024</div>
+        <div class="proj-name">E-Learning App (LMS)</div>
+        <p class="proj-desc">Aplikasi mobile e-learning untuk Universitas Bakrie — presensi, jadwal kuliah, dan nilai akademik dalam satu platform.</p>
+        <div class="proj-stack">
+          <span class="pstack">Flutter</span>
+          <span class="pstack">Dart</span>
+          <span class="pstack">Figma</span>
+          <span class="pstack">Android Studio</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card fade-up stagger-3">
+      <div class="proj-thumb t3">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h4"/></svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag" style="color:#854F0B">Desktop App · 2024</div>
+        <div class="proj-name">Golden Cat Inventory</div>
+        <p class="proj-desc">Sistem manajemen inventori toko emas dengan enkripsi database, laporan transaksi, dan antarmuka yang user-friendly.</p>
+        <div class="proj-stack">
+          <span class="pstack">Visual Basic</span>
+          <span class="pstack">PHPMyAdmin</span>
+          <span class="pstack">MySQL</span>
+          <span class="pstack">Enkripsi Data</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg)">
+  <div class="sec-label">Kemampuan</div>
+  <div class="sec-title">Keahlian Teknis</div>
+  <p class="sec-desc">Kombinasi skill networking, IT support, development, dan soft skill yang relevan untuk dunia kerja.</p>
+  <div class="skill-grid">
+    <div class="skill-card fade-up stagger-1">
+      <div class="skill-head">
+        <div class="skill-ico teal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><circle cx="12" cy="20" r="1" fill="#0F6E56"/></svg>
+        </div>
+        <div class="skill-label">Network Engineering</div>
+      </div>
+      <div class="skill-pills">
+        <span class="sp hi">RouterOS MikroTik</span>
+        <span class="sp hi">IP Addressing</span>
+        <span class="sp hi">VLAN</span>
+        <span class="sp hi">Firewall NAT</span>
+        <span class="sp hi">DHCP Server</span>
+        <span class="sp hi">Static Route</span>
+        <span class="sp hi">Hotspot</span>
+        <span class="sp">DNS Server</span>
+        <span class="sp">Bridge</span>
+        <span class="sp">Network Monitoring</span>
+        <span class="sp">Wireless Network</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up stagger-2">
+      <div class="skill-head">
+        <div class="skill-ico purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="skill-label">IT Support & Tools</div>
+      </div>
+      <div class="skill-pills">
+        <span class="sp purple">Hardware Troubleshooting</span>
+        <span class="sp purple">Network Troubleshooting</span>
+        <span class="sp purple">System Maintenance</span>
+        <span class="sp purple">PNETLab</span>
+        <span class="sp purple">Winbox</span>
+        <span class="sp purple">Wireshark</span>
+        <span class="sp">VMWARE</span>
+        <span class="sp">XAMPP</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up stagger-3">
+      <div class="skill-head">
+        <div class="skill-ico amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="skill-label">App Development</div>
+      </div>
+      <div class="skill-pills">
+        <span class="sp">Flutter / Dart</span>
+        <span class="sp">HTML / CSS</span>
+        <span class="sp">Visual Basic</span>
+        <span class="sp">PHPMyAdmin</span>
+        <span class="sp">Figma</span>
+        <span class="sp">Android Studio</span>
+        <span class="sp">VS Code</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up stagger-4">
+      <div class="skill-head">
+        <div class="skill-ico gray">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="skill-label">Soft Skills</div>
+      </div>
+      <div class="skill-pills">
+        <span class="sp hi">Problem Solving</span>
+        <span class="sp hi">Komunikasi Efektif</span>
+        <span class="sp hi">Kepemimpinan Tim</span>
+        <span class="sp">Manajemen Proyek</span>
+        <span class="sp">Kerja Mandiri</span>
+        <span class="sp">Disiplin & Adaptif</span>
+        <span class="sp">Microsoft Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORG -->
+<section style="background:var(--white)">
+  <div class="sec-label">Kepemimpinan</div>
+  <div class="sec-title">Pengalaman Organisasi</div>
+  <p class="sec-desc">Aktif memimpin dan berkontribusi di tiga organisasi kampus — membuktikan kemampuan kolaborasi dan manajemen.</p>
+  <div class="org-grid">
+    <div class="org-card fade-up stagger-1">
+      <span class="org-num">01</span>
+      <div class="org-name">Senat Mahasiswa</div>
+      <div class="org-role">Sekretaris Komisi I</div>
+      <div class="org-period">Jun 2025 – Sekarang</div>
+      <p class="org-desc">Mengelola administrasi persuratan, notulensi sidang, dan monitoring progres program kerja lintas divisi Ormawa kampus.</p>
+    </div>
+    <div class="org-card fade-up stagger-2">
+      <span class="org-num">02</span>
+      <div class="org-name">HMSI – Himpunan Mahasiswa SI</div>
+      <div class="org-role">Ketua Pelaksana Scholarship</div>
+      <div class="org-period">Jun 2024 – Mei 2025</div>
+      <p class="org-desc">Memimpin program pendampingan akademik, membentuk kepanitiaan, dan menyusun laporan evaluasi kegiatan scholarship.</p>
+    </div>
+    <div class="org-card fade-up stagger-3">
+      <span class="org-num">03</span>
+      <div class="org-name">Ketua OSDM</div>
+      <div class="org-role">Pondok Pesantren Dar Al-Ma'arif</div>
+      <div class="org-period">Feb 2022 – Jun 2022</div>
+      <p class="org-desc">Memimpin divisi SDM santriwati — manajemen rotasi tugas, kegiatan rutin, dan pelatihan kepemimpinan harian.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontak" style="background:var(--bg)">
+  <div class="contact-wrap fade-up">
+    <div class="contact-left">
+      <div class="sec-label">Mari Terhubung</div>
+      <div class="sec-title" style="margin-bottom:12px">Siap Berkontribusi</div>
+      <p class="sec-desc">Terbuka untuk peluang magang di bidang IT Support, Network Engineering, atau IT Helpdesk. Hubungi aku kapanpun!</p>
+    </div>
+    <div class="contact-right">
+      <div class="c-item">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        </div>
+        <div>
+          <div class="c-lbl">Email</div>
+          <div class="c-val">Zahratulmuminati@gmail.com</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="c-lbl">WhatsApp</div>
+          <div class="c-val">+62 822-4843-8078</div>
+        </div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <div class="c-lbl">LinkedIn</div>
+          <div class="c-val">zahrotul-mu-minati</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Dibuat dengan sepenuh hati · <span>Zahrotul Mu'minati</span> · 2026
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 1px 20px rgba(0,0,0,0.06)' : 'none';
+});
+</script>
+</body>
+</html>
